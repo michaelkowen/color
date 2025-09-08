@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color</title>
+    <meta name="copyright" content="© 2025 Michael Kowen. All rights reserved.">
+    <meta name="author" content="Michael Kowen">
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Hide scrollbars */
+        }
+    </style>
+</head>
+<body class="h-screen w-screen transition-colors duration-500 bg-gray-800">
+
+    <script>
+    /*
+    Copyright © 2025 Michael Kowen. All rights reserved.
+    Interactive art program - unauthorized copying prohibited.
+    */
+        // Function to generate a random hex color code
+        function generateRandomColor() {
+            // Generate a random number between 0 and 16777215 (FFFFFF in hex)
+            const randomColor = Math.floor(Math.random() * 16777215).toString(16);
+            // Pad the hex string with leading zeros if necessary
+            return `#${randomColor.padStart(6, '0')}`;
+        }
+
+        // Function to update the background color of the body
+        function updateBackgroundColor() {
+            document.body.style.backgroundColor = generateRandomColor();
+        }
+
+        // Add a click and touch event listener to the entire document
+        document.addEventListener('click', updateBackgroundColor);
+        document.addEventListener('touchstart', updateBackgroundColor);
+
+        // Set the initial random color when the page loads
+        updateBackgroundColor();
+    </script>
+
+</body>
+</html>
